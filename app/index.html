@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かけいぼノート｜毎日のお金を、見える化する家計簿</title>
+<meta name="description" content="収入と支出を記録して、月の流れとカテゴリ別の使いみちがひと目で分かる家計簿サイト。登録不要、そのままブラウザで使えます。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🐸</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">🐸</span>
+      <span class="brand-text">かけいぼノート<small>Kakeibo Note</small></span>
+    </a>
+    <nav class="main-nav" aria-label="メインメニュー">
+      <a href="#/" data-nav="dashboard">ホーム</a>
+      <a href="#/entries" data-nav="entries">明細</a>
+      <a href="#/report" data-nav="report">月レポート</a>
+    </nav>
+    <button class="add-button" id="open-add" type="button">＋ 記録する</button>
+  </div>
+</header>
+
+<main id="app" class="page"></main>
+
+<footer class="site-footer">
+  <p>かけいぼノート — 記録はこのブラウザの中だけに保存されます。サーバーには送られません。</p>
+</footer>
+
+<dialog id="add-dialog" class="add-dialog">
+  <form id="add-form" method="dialog">
+    <div class="dialog-head">
+      <h2>支出・収入を記録</h2>
+      <button class="dialog-close" id="close-add" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="kind-toggle" role="radiogroup" aria-label="種別">
+      <label><input type="radio" name="kind" value="expense" checked><span>支出</span></label>
+      <label><input type="radio" name="kind" value="income"><span>収入</span></label>
+    </div>
+    <label class="field">日付
+      <input type="date" name="date" required>
+    </label>
+    <label class="field">カテゴリ
+      <select name="category" id="add-category"></select>
+    </label>
+    <label class="field">金額（円）
+      <input type="number" name="amount" min="1" max="99999999" step="1" inputmode="numeric" required placeholder="例：1280">
+    </label>
+    <label class="field">メモ
+      <input type="text" name="memo" maxlength="40" placeholder="例：スーパーで食材">
+    </label>
+    <div class="dialog-actions">
+      <button class="ghost-button" id="cancel-add" type="button">キャンセル</button>
+      <button class="primary-button" type="submit">保存する</button>
+    </div>
+    <p class="dialog-note">保存すると、このブラウザに記録されて合計にすぐ反映されます。</p>
+  </form>
+</dialog>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
